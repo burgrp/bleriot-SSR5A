@@ -3,9 +3,9 @@ package ssr5a
 import "github.com/burgrp/bleriot-SSR5A/fw/spec"
 
 const (
-	ledColorOnline  = int32(0x101010)
+	ledColorOnline  = int32(0xA05000)
 	ledColorActive  = int32(0x104010)
-	ledColorOffline = int32(0xFF0000)
+	ledColorOffline = int32(0xFF3000)
 )
 
 type linkState struct {

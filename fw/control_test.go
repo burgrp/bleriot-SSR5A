@@ -176,11 +176,15 @@ func TestStatusLEDPolicy(t *testing.T) {
 		active     bool
 		want       int32
 	}{
-		"online idle":       {online: true, want: ledColorOnline},
-		"online active":     {online: true, active: true, want: ledColorActive},
+		"online idle":       {online: true, want: 0xA05000},
+		"online idle pulse": {online: true, offlineLED: true, want: 0xA05000},
+		"online active":     {online: true, active: true, want: 0x104010},
+		"online active pulse": {
+			online: true, offlineLED: true, active: true, want: 0x104010,
+		},
 		"offline LED off":   {active: true, want: 0},
-		"offline LED on":    {offlineLED: true, want: ledColorOffline},
-		"offline overrides": {offlineLED: true, active: true, want: ledColorOffline},
+		"offline LED on":    {offlineLED: true, want: 0xFF3000},
+		"offline overrides": {offlineLED: true, active: true, want: 0xFF3000},
 	}
 
 	for name, test := range tests {
@@ -197,9 +201,9 @@ func TestStatusLEDColors(t *testing.T) {
 		value int32
 		want  [3]byte
 	}{
-		"online":  {value: ledColorOnline, want: [3]byte{0x10, 0x10, 0x10}},
+		"online":  {value: ledColorOnline, want: [3]byte{0x50, 0xA0, 0x00}},
 		"active":  {value: ledColorActive, want: [3]byte{0x40, 0x10, 0x10}},
-		"offline": {value: ledColorOffline, want: [3]byte{0x00, 0xFF, 0x00}},
+		"offline": {value: ledColorOffline, want: [3]byte{0x30, 0xFF, 0x00}},
 	} {
 		t.Run(name, func(t *testing.T) {
 			if got := rgbBytes(test.value); got != test.want {

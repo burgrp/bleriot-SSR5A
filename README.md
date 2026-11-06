@@ -56,10 +56,18 @@ physical output level. This fail-safe also honors `Inverted`; for example, an
 inverted channel with `Default: false` is physically energized while offline.
 Choose defaults for the required safe state of the installation.
 
-The smart LED on `PA6` shows the link and logical channel state. While online it
-uses the idle color when every enabled channel register is false and the active
-color when at least one is true, regardless of output inversion. It blinks red
-while the link is offline.
+Stavová LED na `PA6` zobrazuje spojení a logický stav kanálů. Od firmware
+`fw/v1.1.4` používá stejné oranžové barvy jako CPG:
+
+| Stav | Indikace LED (RGB) |
+| --- | --- |
+| Online, všechny povolené kanály mají hodnotu false | Stálá oranžová `0xA05000` |
+| Online, alespoň jeden povolený kanál má hodnotu true | Stálá zelená `0x104010` (beze změny) |
+| Offline | Blikající oranžová `0xFF3000`, 200 ms svítí a 800 ms nesvítí |
+
+Aktivita se řídí logickou hodnotou registru bez ohledu na inverzi výstupu;
+zakázané kanály zelenou indikaci neaktivují. Offline indikace má přednost.
+Změna barev je ověřená testy a sestavením, nikoliv na fyzické LED.
 
 The RF-loss behavior has been verified on hardware: channel 1 was commanded on,
 the hub was stopped, and its active-low MCU output returned inactive after the
